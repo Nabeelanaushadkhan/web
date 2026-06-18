@@ -1,7 +1,6 @@
 ---
 - name : Deploy WAR
   hosts : web
-  become: yes
   tasks :
     - name : Copy WAR
       copy:
