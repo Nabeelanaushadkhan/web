@@ -31,5 +31,7 @@ pipeline
          sh ' ansible-playbook -i Ansible/hosts.ini Ansible/playbook.yml'
    }
  }
+   }
+}
      
       
