@@ -4,7 +4,7 @@
   tasks :
     - name : Copy WAR
       copy:
-         src:  "/mnt/c/Users/NABEELA/test/Web_1/target/Web_1.war"
+         src:  "target/Web_1.war"
          dest: "/opt/tomcat/webapps/web_1.war"
     - name: Restart
       service:
