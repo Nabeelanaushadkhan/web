@@ -26,6 +26,9 @@ pipeline
      archiveArtifacts artifacts:'target/*war'
      }
      }
+     stage('Output'){
+       steps{
+         sh ' ansible-playbook -i Ansible/hosts.ini Ansible/playbook.yml'
    }
  }
      
