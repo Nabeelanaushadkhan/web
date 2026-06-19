@@ -6,31 +6,26 @@ pipeline
     stage('Checkout'){
     steps
     {
-      git branch:'main',url:'https://github.com/Nabeelanaushadkhan/web.git'
+      git branch:'main',url:'https://github.com/Nabeelanaushadkhan/ww.git'
      }
      }
      stage('Build'){
      steps
      {
-     sh 'mvn compile'
+     sh 'mvn package'
      }
      }
      stage('Deploy'){
      steps
      {
-     sh 'mvn package'
+       sh 'ansible-playbook -i Ansible/hosts.ini Ansible/playbook.yml -K'
      }
      }
      stage('Archive'){
      steps{
-     archiveArtifacts artifacts:'target/*war'
+     archiveArtifacts artifacts:'target/*.war'
      }
      }
-     stage('Output'){
-       steps{
-         sh ' ansible-playbook -i Ansible/hosts.ini Ansible/playbook.yml'
-   }
- }
    }
 }
      
